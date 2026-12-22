@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#060b19" />
+  <title>NEXUS AI — Learn. Think. Discover.</title>
+  <style>
+    :root {
+      --bg-deep: #050a18;
+      --bg-primary: #091128;
+      --bg-card: #0f1b38;
+      --bg-card-hover: #14244a;
+      --bg-glass: rgba(15, 27, 56, 0.78);
+      --border-subtle: rgba(56, 189, 248, 0.16);
+      --border-bright: rgba(56, 189, 248, 0.42);
+      --accent-blue: #2563eb;
+      --accent-cyan: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.25);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --nav-height: 68px;
+      --header-height: 62px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: radial-gradient(circle at top right, #0d1f47 0%, var(--bg-deep) 55%);
+      background-color: var(--bg-deep);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Responsive App Shell (Mobile-First, centers neatly on desktop) */
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background: linear-gradient(180deg, rgba(9, 17, 40, 0.7) 0%, rgba(5, 10, 24, 0.95) 100%);
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.6);
+    }
+
+    @media (min-width: 961px) {
+      .app-shell {
+        border-left: 1px solid var(--border-subtle);
+        border-right: 1px solid var(--border-subtle);
+      }
+    }
+
+    /* Top App Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--header-height);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(6, 11, 25, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 16px var(--accent-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      background: linear-gradient(90deg, #ffffff, var(--accent-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.04em;
+      margin-top: -2px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(15, 27, 56, 0.7);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover, .icon-btn:active {
+      border-color: var(--accent-cyan);
+      background: var(--bg-card-hover);
+      color: var(--accent-cyan);
+    }
+
+    /* Main Content Area */
+    .main-content {
+      flex: 1;
+      padding: 18px 16px calc(var(--nav-height) + 28px);
+    }
+
+    @media (min-width: 640px) {
+      .main-content {
+        padding: 24px 24px calc(var(--nav-height) + 32px);
+      }
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeSlide 0.22s ease-out;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography & Section Headers */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 12px;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-sub {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--accent-cyan);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Hero / Welcome Card */
+    .hero-card {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.25), rgba(15, 27, 56, 0.92));
+      border: 1px solid var(--border-bright);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.22), transparent 70%);
+      top: -50px;
+      right: -40px;
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero-card h2 {
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+    }
+
+    .hero-card p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: rgba(6, 11, 25, 0.55);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+    }
+
+    .stat-lbl {
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Grids & Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    @media (min-width: 680px) {
+      .card-grid.two-col {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-bright);
+      background: var(--bg-card-hover);
+    }
+
+    /* Daily Challenges */
+    .challenge-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .challenge-item.completed {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .check-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--accent-cyan);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .challenge-item.completed .check-circle {
+      background: var(--success);
+      border-color: var(--success);
+      color: #052e16;
+    }
+
+    .challenge-info h4 {
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .challenge-item.completed .challenge-info h4 {
+      text-decoration: line-through;
+      color: var(--text-secondary);
+    }
+
+    .challenge-info span {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    /* Category Pills (Horizontal Scroll on Mobile) */
+    .pill-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+
+    .pill-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill {
+      white-space: nowrap;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pill.active, .pill:hover {
+      background: linear-gradient(135deg, var(--accent-blue), #1d4ed8);
+      border-color: var(--accent-cyan);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    }
+
+    /* Category Grid Tiles */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .category-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .cat-tile {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .cat-tile:hover, .cat-tile.selected {
+      border-color: var(--accent-cyan);
+      background: linear-gradient(145deg, rgba(37, 99, 235, 0.2), var(--bg-card));
+      transform: translateY(-2px);
+    }
+
+    .cat-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent-cyan);
+      display: grid;
+      place-items: center;
+    }
+
+    .cat-tile h4 {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .cat-tile span {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+
+    /* Article Cards */
+    .article-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .article-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent-cyan);
+    }
+
+    .read-time {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .article-card h3 {
+      font-size: 1.02rem;
+      line-height: 1.35;
+      cursor: pointer;
+    }
+
+    .article-card p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(37, 99, 235, 0.16);
+      color: var(--accent-cyan);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-sm:hover {
+      background: var(--accent-blue);
+      color: #fff;
+    }
+
+    .bookmark-btn {
+      background: none;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .bookmark-btn.saved {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    /* AI Assistant View (Offline / Not Connected) */
+    .offline-banner {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .offline-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--warning);
+      margin-top: 6px;
+      flex-shrink: 0;
+      box-shadow: 0 0 8px var(--warning);
+    }
+
+    .offline-banner h4 {
+      color: #fbbf24;
+      font-size: 0.92rem;
+      margin-bottom: 3px;
+    }
+
+    .offline-banner p {
+      font-size: 0.8rem;
+      color: #fde68a;
+      opacity: 0.9;
+    }
+
+    .chat-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      height: 430px;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(6, 11, 25, 0.5);
+    }
+
+    .status-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .msg {
+      max-width: 86%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+
+    .msg.ai {
+      align-self: flex-start;
+      background: rgba(20, 36, 74, 0.9);
+      border: 1px solid var(--border-subtle);
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, var(--accent-blue), #1d4ed8);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .chat-input-bar {
+      padding: 10px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      gap: 8px;
+      background: rgba(6, 11, 25, 0.65);
+    }
+
+    /* Forms & Inputs */
+    .input, .textarea, .select {
+      width: 100%;
+      background: rgba(6, 11, 25, 0.8);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .input:focus, .textarea:focus, .select:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    .textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-blue), #0284c7);
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 11px 18px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+
+    /* Notes Form Card */
+    .note-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .note-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .note-body {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      white-space: pre-wrap;
+    }
+
+    /* Search Box */
+    .search-box {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-box .input {
+      padding-left: 42px;
+    }
+
+    /* Bottom Android Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 960px;
+      height: var(--nav-height);
+      background: rgba(6, 11, 25, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 50;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
+    .nav-item.active {
+      color: var(--accent-cyan);
+    }
+
+    .nav-item.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 34px;
+      height: 3px;
+      border-radius: 0 0 4px 4px;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 10px var(--accent-cyan);
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: 8px;
+      right: calc(50% - 20px);
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--warning);
+    }
+
+    /* Modal / Reader Sheet */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.8);
+      backdrop-filter: blur(6px);
+      z-index: 80;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    @media (min-width: 640px) {
+      .modal-overlay {
+        align-items: center;
+        padding: 20px;
+      }
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 640px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-bright);
+      border-radius: 22px 22px 0 0;
+      padding: 22px 18px 28px;
+      animation: slideUp 0.22s ease-out;
+    }
+
+    @media (min-width: 640px) {
+      .modal-sheet {
+        border-radius: 20px;
+        padding: 26px;
+      }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-body-text {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      line-height: 1.7;
+      margin: 14px 0 18px;
+    }
+
+    .takeaways-box {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .takeaways-box h4 {
+      font-size: 0.85rem;
+      color: var(--accent-cyan);
+      margin-bottom: 8px;
+    }
+
+    .takeaways-box ul {
+      padding-left: 18px;
+      font-size: 0.84rem;
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: calc(var(--nav-height) + 14px);
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      border: 1px solid var(--accent-cyan);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 18px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-subtle);
+      border-radius: var(--radius-lg);
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top App Bar -->
+    <header class="top-bar">
+      <div class="brand" onclick="switchView('home')">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>NEXUS AI</h1>
+          <span>Learn. Think. Discover.</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="icon-btn" onclick="switchView('search')" title="Search Knowledge & Notes" aria-label="Search">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <button class="icon-btn" onclick="switchView('bookmarks')" title="Saved Bookmarks" aria-label="Bookmarks">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Views -->
+    <main class="main-content">
+
+      <!-- 1. HOME DASHBOARD -->
+      <section id="view-home" class="view-section active">
+        <div class="hero-card">
+          <div class="hero-badge">Personal Knowledge OS • v1.0</div>
+          <h2>Welcome back to NEXUS</h2>
+          <p>Explore deep ideas across Politics, Psychology, Science, Islamic Knowledge, and Philosophy—saved locally on your device.</p>
+          <div class="stats-row">
+            <div class="stat-box">
+              <div class="stat-val" id="stat-challenges">0/3</div>
+              <div class="stat-lbl">Daily Goals</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="stat-notes">0</div>
+              <div class="stat-lbl">Saved Notes</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="stat-bookmarks">0</div>
+              <div class="stat-lbl">Bookmarks</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h3 class="section-title">Daily Learning Challenges</h3>
+          <span class="read-time" id="challenge-date"></span>
+        </div>
+        <div class="card-grid" id="challenges-list"></div>
+
+        <div class="section-header">
+          <h3 class="section-title">Knowledge Domains</h3>
+          <button class="link-btn" onclick="switchView('explore')">View All</button>
+        </div>
+        <div class="pill-strip" id="home-domain-pills"></div>
+
+        <div class="section-header">
+          <h3 class="section-title">Featured Insights</h3>
+          <button class="link-btn" onclick="switchView('explore')">Explore</button>
+        </div>
+        <div class="card-grid two-col" id="home-featured-articles"></div>
+      </section>
+
+      <!-- 2. EXPLORE CATEGORIES (Politics, Psychology, Science, Islamic Knowledge, Philosophy) -->
+      <section id="view-explore" class="view-section">
+        <div class="section-header">
+          <h2 class="section-title">Knowledge Domains</h2>
+        </div>
+        <p class="section-sub">Select a domain to filter curated frameworks, essays, and key concepts.</p>
+
+        <div class="category-grid" id="explore-category-grid"></div>
+
+        <div class="section-header">
+          <h3 class="section-title" id="explore-list-title">All Domains</h3>
+          <button class="link-btn" onclick="filterExplore('All')">Reset Filter</button>
+        </div>
+        <div class="card-grid two-col" id="explore-articles"></div>
+      </section>
+
+      <!-- 3. AI ASSISTANT (CLEARLY MARKED NOT CONNECTED) -->
+      <section id="view-ai" class="view-section">
+        <div class="section-header">
+          <h2 class="section-title">AI Assistant</h2>
+          <span class="status-pill">NOT CONNECTED</span>
+        </div>
+
+        <div class="offline-banner">
+          <div class="offline-dot"></div>
+          <div>
+            <h4>Offline Preview Mode — AI Not Connected</h4>
+            <p>No external AI API or paid service is connected in v1.0. Messages sent here stay 100% local and demonstrate the future assistant workspace.</p>
+          </div>
+        </div>
+
+        <div class="pill-strip">
+          <button class="pill" onclick="sendPresetPrompt('Summarize my local library stats')">Summarize my stats</button>
+          <button class="pill" onclick="sendPresetPrompt('Suggest a topic to study today')">Suggest a study topic</button>
+          <button class="pill" onclick="sendPresetPrompt('Why is AI offline?')">Connection status</button>
+        </div>
+
+        <div class="chat-container">
+          <div class="chat-header">
+            <strong style="font-size:0.88rem;">NEXUS Neural Core (UI Preview)</strong>
+            <span class="status-pill">API: Disconnected</span>
+          </div>
+          <div class="chat-messages" id="chat-messages">
+            <div class="msg ai">
+              <strong>[Offline Preview — AI Not Connected]</strong><br />
+              Hello! My cloud AI brain is intentionally disconnected in this v1.0 build. You can still test the chat interface or ask me to inspect your locally saved notes and bookmarks.
+            </div>
+          </div>
+          <form class="chat-input-bar" onsubmit="handleChatSubmit(event)">
+            <input type="text" id="chat-input" class="input" placeholder="Test prompt (local preview only)..." required />
+            <button type="submit" class="btn-primary">Send</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 4. PERSONAL NOTES (Saved Locally) -->
+      <section id="view-notes" class="view-section">
+        <div class="section-header">
+          <h2 class="section-title">Personal Notes</h2>
+          <span class="read-time">Saved locally</span>
+        </div>
+
+        <form class="card note-form" id="note-form" onsubmit="saveNote(event)">
+          <input type="hidden" id="note-edit-id" value="" />
+          <input type="text" id="note-title" class="input" placeholder="Note title (e.g., Reflections on Stoicism)" required />
+          <select id="note-category" class="select">
+            <option value="Politics">Politics</option>
+            <option value="Psychology">Psychology</option>
+            <option value="Science">Science</option>
+            <option value="Islamic Knowledge">Islamic Knowledge</option>
+            <option value="Philosophy">Philosophy</option>
+            <option value="General">General</option>
+          </select>
+          <textarea id="note-body" class="textarea" placeholder="Write your thoughts, summaries, or questions..." required></textarea>
+          <div style="display:flex; gap:8px;">
+            <button type="submit" class="btn-primary" style="flex:1;" id="note-submit-btn">Save Note Locally</button>
+            <button type="button" class="btn-sm" id="note-cancel-btn" style="display:none;" onclick="resetNoteForm()">Cancel</button>
+          </div>
+        </form>
+
+        <div class="section-header">
+          <h3 class="section-title">Your Saved Notes</h3>
+          <span class="read-time" id="notes-count-label">0 notes</span>
+        </div>
+        <div class="card-grid" id="notes-list"></div>
+      </section>
+
+      <!-- 5. BOOKMARKS -->
+      <section id="view-bookmarks" class="view-section">
+        <div class="section-header">
+          <h2 class="section-title">Bookmarks</h2>
+          <span class="read-time" id="bookmarks-count-label">0 saved</span>
+        </div>
+        <div class="pill-strip" id="bookmark-filter-pills"></div>
+        <div class="card-grid two-col" id="bookmarks-list"></div>
+      </section>
+
+      <!-- 6. SEARCH & FILTER -->
+      <section id="view-search" class="view-section">
+        <div class="section-header">
+          <h2 class="section-title">Search & Filter</h2>
+        </div>
+
+        <div class="search-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="global-search-input" class="input" placeholder="Search articles, concepts, or personal notes..." oninput="renderSearchResults()" />
+        </div>
+
+        <div class="pill-strip" id="search-filter-pills"></div>
+        <div class="card-grid two-col" id="search-results"></div>
+      </section>
+
+    </main>
+
+    <!-- Android-Style Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Primary Navigation">
+      <button class="nav-item active" data-view="home" onclick="switchView('home')">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Home</span>
+      </button>
+
+      <button class="nav-item" data-view="explore" onclick="switchView('explore')">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+        </svg>
+        <span>Explore</span>
+      </button>
+
+      <button class="nav-item" data-view="ai" onclick="switchView('ai')">
+        <span class="nav-badge" title="Offline Preview"></span>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+          <circle cx="12" cy="5" r="2"></circle>
+          <path d="M12 7v4"></path>
+          <line x1="8" y1="16" x2="8" y2="16"></line>
+          <line x1="16" y1="16" x2="16" y2="16"></line>
+        </svg>
+        <span>AI</span>
+      </button>
+
+      <button class="nav-item" data-view="notes" onclick="switchView('notes')">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+        </svg>
+        <span>Notes</span>
+      </button>
+
+      <button class="nav-item" data-view="bookmarks" onclick="switchView('bookmarks')">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span>Saved</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Article Reader Modal -->
+  <div class="modal-overlay" id="article-modal" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <span class="tag" id="modal-category">Category</span>
+        <button class="icon-btn" onclick="closeArticleModal()" aria-label="Close reader">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <h2 id="modal-title" style="font-size:1.3rem; line-height:1.3;"></h2>
+      <div class="read-time" id="modal-readtime" style="margin-top:6px;"></div>
+      <p class="modal-body-text" id="modal-content"></p>
+      <div class="takeaways-box">
+        <h4>Key Takeaways</h4>
+        <ul id="modal-takeaways"></ul>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn-primary" style="flex:1;" id="modal-note-btn">Create Note from Insight</button>
+        <button class="btn-sm" id="modal-bookmark-btn">Bookmark</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">Saved</div>
+
+  <script>
+    /* ============================================================
+       KNOWLEDGE BASE SEED DATA
+    ============================================================ */
+    const CATEGORIES = [
+      { name: "Politics", desc: "Governance, power & institutions" },
+      { name: "Psychology", desc: "Cognition, habits & emotion" },
+      { name: "Science", desc: "Physics, biology & cosmos" },
+      { name: "Islamic Knowledge", desc: "Ethics, history & reflection" },
+      { name: "Philosophy", desc: "Logic, meaning & wisdom" }
+    ];
+
+    const ARTICLES = [
+      {
+        id: "pol-1",
+        category: "Politics",
+        title: "Hard Power vs. Soft Power in Modern Geopolitics",
+        readTime: "4 min read",
+        summary: "Coined by political scientist Joseph Nye, soft power is the ability to shape preferences through culture, values, and diplomacy rather than military or economic coercion.",
+        content: "In international relations, nations rarely rely solely on military force ('hard power') or economic sanctions. Sustainable influence often flows from 'soft power'—the attractiveness of a nation's culture, political ideals, educational institutions, and foreign policy legitimacy. When combined strategically with hard power capabilities, states achieve what Nye calls 'smart power.'",
+        takeaways: [
+          "Hard power relies on coercion and inducements; soft power relies on attraction.",
+          "Cultural exports, science diplomacy, and reliable institutions build long-term trust.",
+          "Legitimacy lowers the cost of international cooperation."
+        ]
+      },
+      {
+        id: "pol-2",
+        category: "Politics",
+        title: "Why Institutional Checks & Balances Matter",
+        readTime: "5 min read",
+        summary: "Strong democracies and stable governance systems depend on separating executive, legislative, and judicial authority so no single branch concentrates unchecked power.",
+        content: "Political thinkers from Montesquieu to modern constitutional scholars emphasize that human ambition must be counteracted by institutional design. Independent courts, transparent audits, and free civic debate act as error-correction mechanisms that prevent policy blind spots and protect citizen rights over generations.",
+        takeaways: [
+          "Separation of powers prevents monopoly over decision-making.",
+          "Independent institutions provide stability across leadership transitions.",
+          "Civic literacy is essential for maintaining accountability."
+        ]
+      },
+      {
+        id: "psy-1",
+        category: "Psychology",
+        title: "System 1 and System 2 Thinking",
+        readTime: "4 min read",
+        summary: "Nobel laureate Daniel Kahneman mapped human cognition into two modes: fast, intuitive judgments (System 1) and slow, deliberate reasoning (System 2).",
+        content: "System 1 operates automatically with little effort—useful for recognizing faces or reacting to danger, but prone to cognitive biases like anchoring and confirmation bias. System 2 allocates attention to effortful mental tasks such as analyzing data or questioning assumptions. Training yourself to pause activates System 2 before major decisions.",
+        takeaways: [
+          "Fast intuition saves energy but can distort probability and risk.",
+          "Confirmation bias seeks evidence that matches pre-existing beliefs.",
+          "Writing notes forces slower, clearer System 2 analysis."
+        ]
+      },
+      {
+        id: "psy-2",
+        category: "Psychology",
+        title: "Neuroplasticity and the Habit Loop",
+        readTime: "4 min read",
+        summary: "Every repeated behavior strengthens neural pathways. Understanding cue, craving, response, and reward lets you redesign daily habits intentionally.",
+        content: "The adult brain remains remarkably adaptable through neuroplasticity. Habits form because the basal ganglia automates repeated sequences to conserve cognitive energy. Rather than relying on fleeting willpower, changing your environment's cues and pairing desired behaviors with immediate small rewards creates lasting transformation.",
+        takeaways: [
+          "Neurons that fire together wire together over repeated practice.",
+          "Adjust environmental cues to make good habits obvious and effortless.",
+          "Consistency beats intensity when forming long-term study routines."
+        ]
+      },
+      {
+        id: "sci-1",
+        category: "Science",
+        title: "CRISPR-Cas9 and Programmable Biology",
+        readTime: "5 min read",
+        summary: "Inspired by a bacterial immune defense, CRISPR allows scientists to edit DNA sequences with unprecedented precision.",
+        content: "Originally discovered as a mechanism bacteria use to remember and slice invading viral DNA, the CRISPR-Cas9 system acts like molecular scissors guided by an RNA GPS sequence. It has revolutionized genetics research, enabling targeted therapies for inherited blood disorders and accelerating agricultural resilience.",
+        takeaways: [
+          "Guide RNA directs the Cas9 enzyme to an exact DNA sequence.",
+          "Enables targeted gene repair rather than random mutation.",
+          "Raises vital bioethical questions around safety and equitable access."
+        ]
+      },
+      {
+        id: "sci-2",
+        category: "Science",
+        title: "The Cosmic Microwave Background: Echo of the Early Universe",
+        readTime: "4 min read",
+        summary: "A faint thermal afterglow fills the entire sky, offering a baby picture of the universe just 380,000 years after the Big Bang.",
+        content: "Before the universe cooled enough for electrons and protons to combine into neutral hydrogen atoms, light was trapped in a dense plasma fog. Once atoms formed ('recombination'), photons traveled freely across space. Stretched by cosmic expansion into microwave wavelengths, this glow confirms the Big Bang model and reveals the tiny density ripples that grew into galaxies.",
+        takeaways: [
+          "Discovered accidentally in 1965 by Penzias and Wilson.",
+          "Uniform temperature (~2.725 K) with microscopic fluctuations.",
+          "Maps the early distribution of matter and dark matter."
+        ]
+      },
+      {
+        id: "isl-1",
+        category: "Islamic Knowledge",
+        title: "Maqasid al-Shariah: The Higher Objectives of Ethics",
+        readTime: "5 min read",
+        summary: "Classical scholars like Al-Ghazali and Al-Shatibi articulated five core protections—faith, life, intellect, lineage, and property—as the purpose behind Islamic rulings.",
+        content: "Studying Maqasid al-Shariah shifts focus from isolated rules to overarching human welfare (maslahah) and justice. By recognizing that safeguarding intellect ('aql), dignity, and life sits at the center of legal reasoning, scholars gain a principled framework for addressing modern challenges in medicine, technology, and society.",
+        takeaways: [
+          "Focuses on purpose, wisdom, and preventing harm.",
+          "Preserving intellect encourages education, inquiry, and clarity.",
+          "Balances individual rights with communal wellbeing."
+        ]
+      },
+      {
+        id: "isl-2",
+        category: "Islamic Knowledge",
+        title: "Ihsan and the House of Wisdom Legacy",
+        readTime: "4 min read",
+        summary: "Excellence (Ihsan) combined with an ethos of seeking truth fueled centuries of scientific, medical, and philosophical scholarship in Baghdad and Cordoba.",
+        content: "During the Islamic Golden Age, scholars viewed careful observation of nature as a form of reflection upon creation. Figures like Ibn al-Haytham pioneered experimental scientific methods in optics, while Al-Khwarizmi laid foundations for algebra. Spiritual mindfulness (Ihsan—acting with excellence and awareness) harmonized faith with rigorous empirical inquiry.",
+        takeaways: [
+          "Ibn al-Haytham emphasized testing hypotheses through repeatable experiments.",
+          "Translation and open scholarship preserved and expanded global knowledge.",
+          "Seeking beneficial knowledge is framed as a lifelong ethical duty."
+        ]
+      },
+      {
+        id: "phi-1",
+        category: "Philosophy",
+        title: "Epistemology: How Do We Know What We Know?",
+        readTime: "5 min read",
+        summary: "Epistemology examines the nature, sources, and limits of human knowledge—bridging rationalism, empiricism, and healthy skepticism.",
+        content: "What separates genuine knowledge from mere opinion? Rationalists emphasize deductive logic and innate structure, while empiricists emphasize sensory observation and evidence. Modern epistemology encourages intellectual humility: holding beliefs proportionally to evidence and remaining willing to revise views when stronger reasons appear.",
+        takeaways: [
+          "Distinguish between belief, truth, and justification.",
+          "Intellectual humility strengthens clarity rather than weakening conviction.",
+          "Always ask: 'What evidence would change my mind?'"
+        ]
+      },
+      {
+        id: "phi-2",
+        category: "Philosophy",
+        title: "Virtue Ethics & Practical Wisdom (Phronesis)",
+        readTime: "4 min read",
+        summary: "Aristotle argued that a flourishing life (eudaimonia) comes not from abstract rules alone, but from cultivating character and balanced judgment.",
+        content: "Rather than asking only 'What rule should I follow?', virtue ethics asks 'What kind of person am I becoming through my habits?' Courage sits as the balanced mean between cowardice and recklessness; generosity sits between stinginess and wastefulness. Practical wisdom (phronesis) is the skill of discerning the right action in real-world complexity.",
+        takeaways: [
+          "Character is shaped daily through deliberate choices.",
+          "Most virtues represent a thoughtful balance between two extremes.",
+          "Reflection turns raw experience into practical wisdom."
+        ]
+      }
+    ];
+
+    const DAILY_CHALLENGES = [
+      { id: "ch-1", title: "Explore 1 article outside your comfort zone", detail: "Try Philosophy, Science, or Islamic Knowledge today" },
+      { id: "ch-2", title: "Capture 1 personal reflection in Notes", detail: "Summarize a concept in your own words" },
+      { id: "ch-3", title: "Bookmark a key framework for review", detail: "Build your curated offline reading list" }
+    ];
+
+    /* ============================================================
+       STATE & LOCAL STORAGE
+    ============================================================ */
+    const STORAGE_KEYS = {
+      NOTES: "nexus_ai_notes_v1",
+      BOOKMARKS: "nexus_ai_bookmarks_v1",
+      CHALLENGES: "nexus_ai_challenges_v1"
+    };
+
+    let state = {
+      currentView: "home",
+      exploreFilter: "All",
+      bookmarkFilter: "All",
+      searchFilter: "All",
+      notes: loadJSON(STORAGE_KEYS.NOTES, [
+        {
+          id: "seed-note-1",
+          title: "System 2 Journaling Habit",
+          category: "Psychology",
+          body: "Whenever I feel rushed into an opinion, pause and write 3 bullet points examining the opposite perspective.",
+          updatedAt: new Date().toLocaleDateString()
+        }
+      ]),
+      bookmarks: loadJSON(STORAGE_KEYS.BOOKMARKS, ["phi-1"]),
+      challengesDone: loadTodayChallenges()
+    };
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveJSON(key, value) {
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+
+    function loadTodayChallenges() {
+      const today = new Date().toDateString();
+      const saved = loadJSON(STORAGE_KEYS.CHALLENGES, { date: today, doneIds: [] });
+      if (saved.date !== today) {
+        const reset = { date: today, doneIds: [] };
+        saveJSON(STORAGE_KEYS.CHALLENGES, reset);
+        return [];
+      }
+      return saved.doneIds || [];
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    /* ============================================================
+       NAVIGATION
+    ============================================================ */
+    function switchView(viewName) {
+      state.currentView = viewName;
+      document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll(".nav-item").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.view === viewName);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      refreshAllViews();
+    }
+
+    /* ============================================================
+       RENDERING HELPERS
+    ============================================================ */
+    function createArticleCardHTML(article) {
+      const isSaved = state.bookmarks.includes(article.id);
+      return `
+        <article class="card article-card">
+          <div>
+            <div class="article-meta">
+              <span class="tag">${escapeHTML(article.category)}</span>
+              <span class="read-time">${escapeHTML(article.readTime)}</span>
+            </div>
+            <h3 style="margin:10px 0 6px;" onclick="openArticleModal('${article.id}')">${escapeHTML(article.title)}</h3>
+            <p>${escapeHTML(article.summary)}</p>
+          </div>
+          <div class="card-footer">
+            <button class="btn-sm" onclick="openArticleModal('${article.id}')">Read Insight</button>
+            <button class="bookmark-btn ${isSaved ? "saved" : ""}" onclick="toggleBookmark('${article.id}')" title="Toggle Bookmark" aria-label="Bookmark">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="${isSaved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function refreshAllViews() {
+      renderHome();
+      renderExplore();
+      renderNotes();
+      renderBookmarks();
+      renderSearchResults();
+    }
+
+    /* ============================================================
+       1. HOME VIEW
+    ============================================================ */
+    function renderHome() {
+      document.getElementById("stat-challenges").textContent = `${state.challengesDone.length}/${DAILY_CHALLENGES.length}`;
+      document.getElementById("stat-notes").textContent = state.notes.length;
+      document.getElementById("stat-bookmarks").textContent = state.bookmarks.length;
+      document.getElementById("challenge-date").textContent = new Date().toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+
+      const challengesEl = document.getElementById("challenges-list");
+      challengesEl.innerHTML = DAILY_CHALLENGES.map(ch => {
+        const done = state.challengesDone.includes(ch.id);
+        return `
+          <div class="challenge-item ${done ? "completed" : ""}" onclick="toggleChallenge('${ch.id}')">
+            <div class="check-circle">
+              ${done ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>` : ""}
+            </div>
+            <div class="challenge-info">
+              <h4>${escapeHTML(ch.title)}</h4>
+              <span>${escapeHTML(ch.detail)}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("home-domain-pills").innerHTML = CATEGORIES.map(cat => `
+        <button class="pill" onclick="jumpToCategory('${cat.name}')">${escapeHTML(cat.name)}</button>
+      `).join("");
+
+      const featured = [ARTICLES[0], ARTICLES[2], ARTICLES[4], ARTICLES[6]];
+      document.getElementById("home-featured-articles").innerHTML = featured.map(createArticleCardHTML).join("");
+    }
+
+    function toggleChallenge(id) {
+      if (state.challengesDone.includes(id)) {
+        state.challengesDone = state.challengesDone.filter(x => x !== id);
+      } else {
+        state.challengesDone.push(id);
+        showToast("Daily challenge completed!");
+      }
+      saveJSON(STORAGE_KEYS.CHALLENGES, { date: new Date().toDateString(), doneIds: state.challengesDone });
+      renderHome();
+    }
+
+    function jumpToCategory(categoryName) {
+      state.exploreFilter = categoryName;
+      switchView("explore");
+    }
+
+    /* ============================================================
+       2. EXPLORE CATEGORIES VIEW
+    ============================================================ */
+    function renderExplore() {
+      const grid = document.getElementById("explore-category-grid");
+      grid.innerHTML = CATEGORIES.map(cat => {
+        const count = ARTICLES.filter(a => a.category === cat.name).length;
+        const selected = state.exploreFilter === cat.name;
+        return `
+          <div class="cat-tile ${selected ? "selected" : ""}" onclick="filterExplore('${cat.name}')">
+            <div class="cat-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+              </svg>
+            </div>
+            <h4>${escapeHTML(cat.name)}</h4>
+            <span>${count} insights • ${escapeHTML(cat.desc)}</span>
+          </div>
+        `;
+      }).join("");
+
+      const filtered = state.exploreFilter === "All"
+        ? ARTICLES
+        : ARTICLES.filter(a => a.category === state.exploreFilter);
+
+      document.getElementById("explore-list-title").textContent =
+        state.exploreFilter === "All" ? `All Domains (${filtered.length})` : `${state.exploreFilter} (${filtered.length})`;
+
+      document.getElementById("explore-articles").innerHTML = filtered.map(createArticleCardHTML).join("");
+    }
+
+    function filterExplore(cat) {
+      state.exploreFilter = cat;
+      renderExplore();
+    }
+
+    /* ============================================================
+       3. AI ASSISTANT (OFFLINE PREVIEW — NOT CONNECTED)
+    ============================================================ */
+    function sendPresetPrompt(text) {
+      document.getElementById("chat-input").value = text;
+      handleChatSubmit(new Event("submit"));
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById("chat-input");
+      const text = input.value.trim();
+      if (!text) return;
+
+      appendChatMsg(text, "user");
+      input.value = "";
+
+      setTimeout(() => {
+        const lower = text.toLowerCase();
+        let reply = "";
+
+        if (lower.includes("stat") || lower.includes("summar")) {
+          reply = `[Offline Preview — AI Not Connected] Locally on this device, you currently have ${state.notes.length} personal note(s), ${state.bookmarks.length} bookmarked article(s), and ${state.challengesDone.length}/${DAILY_CHALLENGES.length} daily challenges completed.`;
+        } else if (lower.includes("study") || lower.includes("topic")) {
+          const randomArt = ARTICLES[Math.floor(Math.random() * ARTICLES.length)];
+          reply = `[Offline Preview — AI Not Connected] Live AI generation is disabled, but from your local library I recommend reading "${randomArt.title}" under ${randomArt.category}.`;
+        } else {
+          reply = `[Offline Preview — AI Not Connected] No external AI API is connected in NEXUS AI v1.0. Your prompt ("${text}") was not sent to any server.`;
+        }
+        appendChatMsg(reply, "ai");
+      }, 240);
+    }
+
+    function appendChatMsg(text, role) {
+      const box = document.getElementById("chat-messages");
+      const div = document.createElement("div");
+      div.className = `msg ${role}`;
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    /* ============================================================
+       4. PERSONAL NOTES (LOCAL STORAGE)
+    ============================================================ */
+    function saveNote(e) {
+      e.preventDefault();
+      const editId = document.getElementById("note-edit-id").value;
+      const title = document.getElementById("note-title").value.trim();
+      const category = document.getElementById("note-category").value;
+      const body = document.getElementById("note-body").value.trim();
+      if (!title || !body) return;
+
+      const dateStr = new Date().toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+
+      if (editId) {
+        state.notes = state.notes.map(n => n.id === editId ? { ...n, title, category, body, updatedAt: dateStr } : n);
+        showToast("Note updated locally");
+      } else {
+        state.notes.unshift({
+          id: "note-" + Date.now(),
+          title,
+          category,
+          body,
+          updatedAt: dateStr
+        });
+        showToast("Note saved locally");
+      }
+
+      saveJSON(STORAGE_KEYS.NOTES, state.notes);
+      resetNoteForm();
+      refreshAllViews();
+    }
+
+    function editNote(id) {
+      const note = state.notes.find(n => n.id === id);
+      if (!note) return;
+      document.getElementById("note-edit-id").value = note.id;
+      document.getElementById("note-title").value = note.title;
+      document.getElementById("note-category").value = note.category;
+      document.getElementById("note-body").value = note.body;
+      document.getElementById("note-submit-btn").textContent = "Update Note";
+      document.getElementById("note-cancel-btn").style.display = "inline-flex";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function deleteNote(id) {
+      state.notes = state.notes.filter(n => n.id !== id);
+      saveJSON(STORAGE_KEYS.NOTES, state.notes);
+      showToast("Note deleted");
+      refreshAllViews();
+    }
+
+    function resetNoteForm() {
+      document.getElementById("note-edit-id").value = "";
+      document.getElementById("note-form").reset();
+      document.getElementById("note-submit-btn").textContent = "Save Note Locally";
+      document.getElementById("note-cancel-btn").style.display = "none";
+    }
+
+    function renderNotes() {
+      document.getElementById("notes-count-label").textContent = `${state.notes.length} note${state.notes.length === 1 ? "" : "s"}`;
+      const container = document.getElementById("notes-list");
+
+      if (state.notes.length === 0) {
+        container.innerHTML = `<div class="empty-state">No personal notes yet. Write your first insight above!</div>`;
+        return;
+      }
+
+      container.innerHTML = state.notes.map(note => `
+        <div class="card note-card">
+          <div class="article-meta">
+            <span class="tag">${escapeHTML(note.category)}</span>
+            <span class="read-time">Updated ${escapeHTML(note.updatedAt)}</span>
+          </div>
+          <h4>${escapeHTML(note.title)}</h4>
+          <p class="note-body">${escapeHTML(note.body)}</p>
+          <div class="card-footer">
+            <button class="btn-sm" onclick="editNote('${note.id}')">Edit</button>
+            <button class="btn-danger" onclick="deleteNote('${note.id}')">Delete</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    /* ============================================================
+       5. BOOKMARKS
+    ============================================================ */
+    function toggleBookmark(articleId) {
+      if (state.bookmarks.includes(articleId)) {
+        state.bookmarks = state.bookmarks.filter(id => id !== articleId);
+        showToast("Removed from bookmarks");
+      } else {
+        state.bookmarks.push(articleId);
+        showToast("Bookmarked!");
+      }
+      saveJSON(STORAGE_KEYS.BOOKMARKS, state.bookmarks);
+      refreshAllViews();
+
+      // Update modal button if open
+      const modalBtn = document.getElementById("modal-bookmark-btn");
+      if (modalBtn && modalBtn.dataset.articleId === articleId) {
+        modalBtn.textContent = state.bookmarks.includes(articleId) ? "Bookmarked ✓" : "Bookmark";
+      }
+    }
+
+    function renderBookmarks() {
+      const savedArticles = ARTICLES.filter(a => state.bookmarks.includes(a.id));
+      document.getElementById("bookmarks-count-label").textContent = `${savedArticles.length} saved`;
+
+      const filters = ["All", ...CATEGORIES.map(c => c.name)];
+      document.getElementById("bookmark-filter-pills").innerHTML = filters.map(f => `
+        <button class="pill ${state.bookmarkFilter === f ? "active" : ""}" onclick="setBookmarkFilter('${f}')">${escapeHTML(f)}</button>
+      `).join("");
+
+      const visible = state.bookmarkFilter === "All"
+        ? savedArticles
+        : savedArticles.filter(a => a.category === state.bookmarkFilter);
+
+      const list = document.getElementById("bookmarks-list");
+      if (visible.length === 0) {
+        list.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No bookmarks found for "${escapeHTML(state.bookmarkFilter)}". Tap the bookmark icon on any article to save it here.</div>`;
+        return;
+      }
+      list.innerHTML = visible.map(createArticleCardHTML).join("");
+    }
+
+    function setBookmarkFilter(f) {
+      state.bookmarkFilter = f;
+      renderBookmarks();
+    }
+
+    /* ============================================================
+       6. SEARCH & FILTER
+    ============================================================ */
+    function renderSearchResults() {
+      const filters = ["All", ...CATEGORIES.map(c => c.name), "My Notes"];
+      document.getElementById("search-filter-pills").innerHTML = filters.map(f => `
+        <button class="pill ${state.searchFilter === f ? "active" : ""}" onclick="setSearchFilter('${f}')">${escapeHTML(f)}</button>
+      `).join("");
+
+      const query = (document.getElementById("global-search-input")?.value || "").trim().toLowerCase();
+      const resultsEl = document.getElementById("search-results");
+
+      let htmlParts = [];
+
+      if (state.searchFilter !== "My Notes") {
+        const matchedArticles = ARTICLES.filter(a => {
+          const catMatch = state.searchFilter === "All" || a.category === state.searchFilter;
+          const textMatch = !query ||
+            a.title.toLowerCase().includes(query) ||
+            a.summary.toLowerCase().includes(query) ||
+            a.content.toLowerCase().includes(query) ||
+            a.category.toLowerCase().includes(query);
+          return catMatch && textMatch;
+        });
+        htmlParts.push(...matchedArticles.map(createArticleCardHTML));
+      }
+
+      if (state.searchFilter === "All" || state.searchFilter === "My Notes") {
+        const matchedNotes = state.notes.filter(n =>
+          !query ||
+          n.title.toLowerCase().includes(query) ||
+          n.body.toLowerCase().includes(query) ||
+          n.category.toLowerCase().includes(query)
+        );
+        htmlParts.push(...matchedNotes.map(n => `
+          <div class="card note-card">
+            <div class="article-meta">
+              <span class="tag">Note • ${escapeHTML(n.category)}</span>
+              <span class="read-time">${escapeHTML(n.updatedAt)}</span>
+            </div>
+            <h4>${escapeHTML(n.title)}</h4>
+            <p class="note-body">${escapeHTML(n.body)}</p>
+            <div class="card-footer">
+              <button class="btn-sm" onclick="switchView('notes'); editNote('${n.id}')">Open in Notes</button>
+            </div>
+          </div>
+        `));
+      }
+
+      if (htmlParts.length === 0) {
+        resultsEl.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No matching knowledge articles or personal notes found.</div>`;
+      } else {
+        resultsEl.innerHTML = htmlParts.join("");
+      }
+    }
+
+    function setSearchFilter(f) {
+      state.searchFilter = f;
+      renderSearchResults();
+    }
+
+    /* ============================================================
+       ARTICLE READER MODAL
+    ============================================================ */
+    function openArticleModal(articleId) {
+      const article = ARTICLES.find(a => a.id === articleId);
+      if (!article) return;
+
+      document.getElementById("modal-category").textContent = article.category;
+      document.getElementById("modal-title").textContent = article.title;
+      document.getElementById("modal-readtime").textContent = article.readTime;
+      document.getElementById("modal-content").textContent = article.content;
+      document.getElementById("modal-takeaways").innerHTML = article.takeaways.map(t => `<li>${escapeHTML(t)}</li>`).join("");
+
+      const bmBtn = document.getElementById("modal-bookmark-btn");
+      bmBtn.dataset.articleId = article.id;
+      bmBtn.textContent = state.bookmarks.includes(article.id) ? "Bookmarked ✓" : "Bookmark";
+      bmBtn.onclick = () => toggleBookmark(article.id);
+
+      document.getElementById("modal-note-btn").onclick = () => {
+        closeArticleModal();
+        switchView("notes");
+        document.getElementById("note-title").value = `Notes on: ${article.title}`;
+        document.getElementById("note-category").value = article.category;
+        document.getElementById("note-body").value = `Key insight:\n- ${article.takeaways[0]}\n\nMy thoughts:\n`;
+        document.getElementById("note-body").focus();
+      };
+
+      document.getElementById("article-modal").classList.add("open");
+    }
+
+    function closeArticleModal() {
+      document.getElementById("article-modal").classList.remove("open");
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === "article-modal") closeArticleModal();
+    }
+
+    /* ============================================================
+       INITIALIZE APP
+    ============================================================ */
+    refreshAllViews();
+  </script>
+</body>
+</html>
