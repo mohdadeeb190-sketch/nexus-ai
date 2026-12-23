@@ -1001,102 +1001,34 @@
       </section>
 
       <!-- 3. AI ASSISTANT (CLEARLY MARKED NOT CONNECTED) -->
+      <!-- 3. AI ASSISTANT (CONNECTED VIA CLOUDFLARE) -->
       <section id="view-ai" class="view-section">
         <div class="section-header">
           <h2 class="section-title">AI Assistant</h2>
-          <span class="status-pill">NOT CONNECTED</span>
-        </div>
-
-        <div class="offline-banner">
-          <div class="offline-dot"></div>
-          <div>
-            <h4>Offline Preview Mode — AI Not Connected</h4>
-            <p>No external AI API or paid service is connected in v1.0. Messages sent here stay 100% local and demonstrate the future assistant workspace.</p>
-          </div>
+          <span class="status-pill" style="background:rgba(16,185,129,0.15);border-color:rgba(16,185,129,0.45);color:#6ee7b7;">CONNECTED</span>
         </div>
 
         <div class="pill-strip">
-          <button class="pill" onclick="sendPresetPrompt('Summarize my local library stats')">Summarize my stats</button>
-          <button class="pill" onclick="sendPresetPrompt('Suggest a topic to study today')">Suggest a study topic</button>
-          <button class="pill" onclick="sendPresetPrompt('Why is AI offline?')">Connection status</button>
+          <button class="pill" onclick="sendPresetPrompt('Explain Stoicism vs Virtue Ethics simply')">Stoicism vs Virtue Ethics</button>
+          <button class="pill" onclick="sendPresetPrompt('Give me a 2-minute lesson on CRISPR')">Explain CRISPR</button>
+          <button class="pill" onclick="sendPresetPrompt('What are Maqasid al-Shariah?')">Maqasid al-Shariah</button>
         </div>
 
         <div class="chat-container">
           <div class="chat-header">
-            <strong style="font-size:0.88rem;">NEXUS Neural Core (UI Preview)</strong>
-            <span class="status-pill">API: Disconnected</span>
+            <strong style="font-size:0.88rem;">NEXUS Neural Core</strong>
+            <span class="status-pill" style="background:rgba(16,185,129,0.15);border-color:rgba(16,185,129,0.45);color:#6ee7b7;">Cloudflare Secure</span>
           </div>
           <div class="chat-messages" id="chat-messages">
             <div class="msg ai">
-              <strong>[Offline Preview — AI Not Connected]</strong><br />
-              Hello! My cloud AI brain is intentionally disconnected in this v1.0 build. You can still test the chat interface or ask me to inspect your locally saved notes and bookmarks.
+              Hello! I am <strong>NEXUS AI</strong>, connected securely through Cloudflare. Ask me anything about Politics, Psychology, Science, Islamic Knowledge, or Philosophy.
             </div>
           </div>
           <form class="chat-input-bar" onsubmit="handleChatSubmit(event)">
-            <input type="text" id="chat-input" class="input" placeholder="Test prompt (local preview only)..." required />
+            <input type="text" id="chat-input" class="input" placeholder="Ask NEXUS AI anything..." required />
             <button type="submit" class="btn-primary">Send</button>
           </form>
         </div>
-      </section>
-
-      <!-- 4. PERSONAL NOTES (Saved Locally) -->
-      <section id="view-notes" class="view-section">
-        <div class="section-header">
-          <h2 class="section-title">Personal Notes</h2>
-          <span class="read-time">Saved locally</span>
-        </div>
-
-        <form class="card note-form" id="note-form" onsubmit="saveNote(event)">
-          <input type="hidden" id="note-edit-id" value="" />
-          <input type="text" id="note-title" class="input" placeholder="Note title (e.g., Reflections on Stoicism)" required />
-          <select id="note-category" class="select">
-            <option value="Politics">Politics</option>
-            <option value="Psychology">Psychology</option>
-            <option value="Science">Science</option>
-            <option value="Islamic Knowledge">Islamic Knowledge</option>
-            <option value="Philosophy">Philosophy</option>
-            <option value="General">General</option>
-          </select>
-          <textarea id="note-body" class="textarea" placeholder="Write your thoughts, summaries, or questions..." required></textarea>
-          <div style="display:flex; gap:8px;">
-            <button type="submit" class="btn-primary" style="flex:1;" id="note-submit-btn">Save Note Locally</button>
-            <button type="button" class="btn-sm" id="note-cancel-btn" style="display:none;" onclick="resetNoteForm()">Cancel</button>
-          </div>
-        </form>
-
-        <div class="section-header">
-          <h3 class="section-title">Your Saved Notes</h3>
-          <span class="read-time" id="notes-count-label">0 notes</span>
-        </div>
-        <div class="card-grid" id="notes-list"></div>
-      </section>
-
-      <!-- 5. BOOKMARKS -->
-      <section id="view-bookmarks" class="view-section">
-        <div class="section-header">
-          <h2 class="section-title">Bookmarks</h2>
-          <span class="read-time" id="bookmarks-count-label">0 saved</span>
-        </div>
-        <div class="pill-strip" id="bookmark-filter-pills"></div>
-        <div class="card-grid two-col" id="bookmarks-list"></div>
-      </section>
-
-      <!-- 6. SEARCH & FILTER -->
-      <section id="view-search" class="view-section">
-        <div class="section-header">
-          <h2 class="section-title">Search & Filter</h2>
-        </div>
-
-        <div class="search-box">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input type="text" id="global-search-input" class="input" placeholder="Search articles, concepts, or personal notes..." oninput="renderSearchResults()" />
-        </div>
-
-        <div class="pill-strip" id="search-filter-pills"></div>
-        <div class="card-grid two-col" id="search-results"></div>
       </section>
 
     </main>
