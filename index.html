@@ -29,12 +29,7 @@
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
       font-family: var(--font-sans);
@@ -57,760 +52,211 @@
     }
 
     @media (min-width: 961px) {
-      .app-shell {
-        border-left: 1px solid var(--border-subtle);
-        border-right: 1px solid var(--border-subtle);
-      }
+      .app-shell { border-left: 1px solid var(--border-subtle); border-right: 1px solid var(--border-subtle); }
     }
 
     .top-bar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      height: var(--header-height);
-      padding: 0 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      position: sticky; top: 0; z-index: 40;
+      height: var(--header-height); padding: 0 16px;
+      display: flex; align-items: center; justify-content: space-between;
       background: rgba(6, 11, 25, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-subtle);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
 
     .brand-logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 36px; height: 36px; border-radius: 10px;
       background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
-      display: grid;
-      place-items: center;
-      box-shadow: 0 0 16px var(--accent-glow);
-      flex-shrink: 0;
+      display: grid; place-items: center;
+      box-shadow: 0 0 16px var(--accent-glow); flex-shrink: 0;
     }
 
     .brand-text h1 {
-      font-size: 1.05rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
+      font-size: 1.05rem; font-weight: 800; letter-spacing: 0.08em;
       background: linear-gradient(90deg, #ffffff, var(--accent-cyan));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
 
-    .brand-text span {
-      display: block;
-      font-size: 0.68rem;
-      color: var(--text-secondary);
-      letter-spacing: 0.04em;
-      margin-top: -2px;
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .brand-text span { display: block; font-size: 0.68rem; color: var(--text-secondary); margin-top: -2px; }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
 
     .icon-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
+      width: 40px; height: 40px; border-radius: 11px;
       border: 1px solid var(--border-subtle);
-      background: rgba(15, 27, 56, 0.7);
-      color: var(--text-primary);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      background: rgba(15, 27, 56, 0.7); color: var(--text-primary);
+      display: grid; place-items: center; cursor: pointer;
     }
 
-    .icon-btn:hover, .icon-btn:active {
-      border-color: var(--accent-cyan);
-      background: var(--bg-card-hover);
-      color: var(--accent-cyan);
-    }
+    .icon-btn:hover, .icon-btn:active { border-color: var(--accent-cyan); color: var(--accent-cyan); }
 
-    .main-content {
-      flex: 1;
-      padding: 18px 16px calc(var(--nav-height) + 28px);
-    }
+    .main-content { flex: 1; padding: 18px 16px calc(var(--nav-height) + 28px); }
+    @media (min-width: 640px) { .main-content { padding: 24px 24px calc(var(--nav-height) + 32px); } }
 
-    @media (min-width: 640px) {
-      .main-content {
-        padding: 24px 24px calc(var(--nav-height) + 32px);
-      }
-    }
+    .view-section { display: none; animation: fadeSlide 0.22s ease-out; }
+    .view-section.active { display: block; }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-    .view-section {
-      display: none;
-      animation: fadeSlide 0.22s ease-out;
-    }
-
-    .view-section.active {
-      display: block;
-    }
-
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-      gap: 12px;
-    }
-
-    .section-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .section-sub {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-      margin-bottom: 16px;
-    }
-
-    .link-btn {
-      background: none;
-      border: none;
-      color: var(--accent-cyan);
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 12px; }
+    .section-title { font-size: 1.15rem; font-weight: 700; color: var(--text-primary); }
+    .section-sub { font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 16px; }
+    .link-btn { background: none; border: none; color: var(--accent-cyan); font-size: 0.85rem; font-weight: 600; cursor: pointer; }
 
     .hero-card {
       background: linear-gradient(135deg, rgba(37, 99, 235, 0.25), rgba(15, 27, 56, 0.92));
-      border: 1px solid var(--border-bright);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      margin-bottom: 20px;
-      position: relative;
-      overflow: hidden;
+      border: 1px solid var(--border-bright); border-radius: var(--radius-lg);
+      padding: 20px; margin-bottom: 20px;
     }
 
     .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent-cyan);
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
+      display: inline-flex; font-size: 0.72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
     }
 
-    .hero-card h2 {
-      font-size: 1.35rem;
-      margin-bottom: 6px;
-    }
+    .hero-card h2 { font-size: 1.35rem; margin-bottom: 6px; }
+    .hero-card p { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 16px; }
 
-    .hero-card p {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      margin-bottom: 16px;
-    }
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat-box { background: rgba(6, 11, 25, 0.55); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 10px; text-align: center; }
+    .stat-val { font-size: 1.2rem; font-weight: 800; color: var(--accent-cyan); }
+    .stat-lbl { font-size: 0.7rem; color: var(--text-secondary); text-transform: uppercase; }
 
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    .stat-box {
-      background: rgba(6, 11, 25, 0.55);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 10px;
-      text-align: center;
-    }
-
-    .stat-val {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--accent-cyan);
-    }
-
-    .stat-lbl {
-      font-size: 0.7rem;
-      color: var(--text-secondary);
-      text-transform: uppercase;
-    }
-
-    .card-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-
-    @media (min-width: 680px) {
-      .card-grid.two-col {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
+    .card-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 22px; }
+    @media (min-width: 680px) { .card-grid.two-col { grid-template-columns: repeat(2, 1fr); } }
 
     .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      transition: border-color 0.18s ease, background 0.18s ease;
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg); padding: 16px;
     }
-
-    .card:hover {
-      border-color: var(--border-bright);
-      background: var(--bg-card-hover);
-    }
+    .card:hover { border-color: var(--border-bright); background: var(--bg-card-hover); }
 
     .challenge-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 13px 14px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      cursor: pointer;
+      display: flex; align-items: center; gap: 12px; padding: 13px 14px;
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); cursor: pointer;
     }
+    .challenge-item.completed { border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.08); }
+    .check-circle { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--accent-cyan); display: grid; place-items: center; flex-shrink: 0; }
+    .challenge-item.completed .check-circle { background: var(--success); border-color: var(--success); color: #052e16; }
+    .challenge-info h4 { font-size: 0.92rem; font-weight: 600; }
+    .challenge-item.completed .challenge-info h4 { text-decoration: line-through; color: var(--text-secondary); }
+    .challenge-info span { font-size: 0.76rem; color: var(--text-secondary); }
 
-    .challenge-item.completed {
-      border-color: rgba(16, 185, 129, 0.45);
-      background: rgba(16, 185, 129, 0.08);
-    }
-
-    .check-circle {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: 2px solid var(--accent-cyan);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .challenge-item.completed .check-circle {
-      background: var(--success);
-      border-color: var(--success);
-      color: #052e16;
-    }
-
-    .challenge-info h4 {
-      font-size: 0.92rem;
-      font-weight: 600;
-    }
-
-    .challenge-item.completed .challenge-info h4 {
-      text-decoration: line-through;
-      color: var(--text-secondary);
-    }
-
-    .challenge-info span {
-      font-size: 0.76rem;
-      color: var(--text-secondary);
-    }
-
-    .pill-strip {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 16px;
-      scrollbar-width: none;
-    }
-
-    .pill-strip::-webkit-scrollbar {
-      display: none;
-    }
-
+    .pill-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 16px; scrollbar-width: none; }
+    .pill-strip::-webkit-scrollbar { display: none; }
     .pill {
-      white-space: nowrap;
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-card);
-      color: var(--text-secondary);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
+      white-space: nowrap; padding: 8px 14px; border-radius: 999px;
+      border: 1px solid var(--border-subtle); background: var(--bg-card);
+      color: var(--text-secondary); font-size: 0.82rem; font-weight: 600; cursor: pointer;
     }
+    .pill.active, .pill:hover { background: linear-gradient(135deg, var(--accent-blue), #1d4ed8); border-color: var(--accent-cyan); color: #fff; }
 
-    .pill.active, .pill:hover {
-      background: linear-gradient(135deg, var(--accent-blue), #1d4ed8);
-      border-color: var(--accent-cyan);
-      color: #ffffff;
-    }
-
-    .category-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
-    @media (min-width: 640px) {
-      .category-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
+    .category-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+    @media (min-width: 640px) { .category-grid { grid-template-columns: repeat(3, 1fr); } }
 
     .cat-tile {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 14px; cursor: pointer;
+      display: flex; flex-direction: column; gap: 8px;
     }
+    .cat-tile:hover, .cat-tile.selected { border-color: var(--accent-cyan); background: linear-gradient(145deg, rgba(37, 99, 235, 0.2), var(--bg-card)); }
+    .cat-icon { width: 36px; height: 36px; border-radius: 10px; background: rgba(56, 189, 248, 0.14); color: var(--accent-cyan); display: grid; place-items: center; }
+    .cat-tile h4 { font-size: 0.9rem; font-weight: 700; }
+    .cat-tile span { font-size: 0.74rem; color: var(--text-secondary); }
 
-    .cat-tile:hover, .cat-tile.selected {
-      border-color: var(--accent-cyan);
-      background: linear-gradient(145deg, rgba(37, 99, 235, 0.2), var(--bg-card));
-    }
-
-    .cat-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--accent-cyan);
-      display: grid;
-      place-items: center;
-    }
-
-    .cat-tile h4 {
-      font-size: 0.9rem;
-      font-weight: 700;
-    }
-
-    .cat-tile span {
-      font-size: 0.74rem;
-      color: var(--text-secondary);
-    }
-
-    .article-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .article-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .tag {
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 3px 9px;
-      border-radius: 6px;
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--accent-cyan);
-    }
-
-    .read-time {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-    }
-
-    .article-card h3 {
-      font-size: 1.02rem;
-      line-height: 1.35;
-      cursor: pointer;
-    }
-
-    .article-card p {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 8px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      gap: 8px;
-    }
+    .article-card { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .article-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .tag { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 9px; border-radius: 6px; background: rgba(56, 189, 248, 0.14); color: var(--accent-cyan); }
+    .tag-ai { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; }
+    .read-time { font-size: 0.74rem; color: var(--text-muted); }
+    .article-card h3 { font-size: 1.02rem; line-height: 1.35; cursor: pointer; }
+    .article-card p { font-size: 0.85rem; color: var(--text-secondary); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.06); gap: 8px; }
 
     .btn-sm {
-      padding: 7px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border-subtle);
-      background: rgba(37, 99, 235, 0.16);
-      color: var(--accent-cyan);
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border-subtle);
+      background: rgba(37, 99, 235, 0.16); color: var(--accent-cyan);
+      font-size: 0.78rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
     }
-
-    .btn-sm:hover {
-      background: var(--accent-blue);
-      color: #fff;
-    }
+    .btn-sm:hover { background: var(--accent-blue); color: #fff; }
 
     .bookmark-btn {
-      background: none;
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
+      background: none; border: 1px solid var(--border-subtle); color: var(--text-secondary);
+      width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center; cursor: pointer;
     }
-
-    .bookmark-btn.saved {
-      background: rgba(56, 189, 248, 0.18);
-      border-color: var(--accent-cyan);
-      color: var(--accent-cyan);
-    }
+    .bookmark-btn.saved { background: rgba(56, 189, 248, 0.18); border-color: var(--accent-cyan); color: var(--accent-cyan); }
 
     .status-pill-ok {
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.15);
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      color: #6ee7b7;
+      font-size: 0.7rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.45); color: #6ee7b7;
     }
 
-    .chat-container {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      display: flex;
-      flex-direction: column;
-      height: 450px;
-      overflow: hidden;
-    }
-
-    .chat-header {
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--border-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(6, 11, 25, 0.5);
-    }
-
-    .chat-messages {
-      flex: 1;
-      padding: 14px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .msg {
-      max-width: 88%;
-      padding: 11px 14px;
-      border-radius: 14px;
-      font-size: 0.87rem;
-      line-height: 1.5;
-      word-wrap: break-word;
-    }
-
-    .msg.ai {
-      align-self: flex-start;
-      background: rgba(20, 36, 74, 0.92);
-      border: 1px solid var(--border-subtle);
-      border-bottom-left-radius: 4px;
-    }
-
-    .msg.ai strong {
-      color: #ffffff;
-    }
-
-    .msg.user {
-      align-self: flex-end;
-      background: linear-gradient(135deg, var(--accent-blue), #1d4ed8);
-      color: #fff;
-      border-bottom-right-radius: 4px;
-    }
-
-    .chat-input-bar {
-      padding: 10px;
-      border-top: 1px solid var(--border-subtle);
-      display: flex;
-      gap: 8px;
-      background: rgba(6, 11, 25, 0.65);
-    }
+    .chat-container { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); display: flex; flex-direction: column; height: 450px; overflow: hidden; }
+    .chat-header { padding: 12px 16px; border-bottom: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between; background: rgba(6, 11, 25, 0.5); }
+    .chat-messages { flex: 1; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+    .msg { max-width: 88%; padding: 11px 14px; border-radius: 14px; font-size: 0.87rem; line-height: 1.5; word-wrap: break-word; }
+    .msg.ai { align-self: flex-start; background: rgba(20, 36, 74, 0.92); border: 1px solid var(--border-subtle); border-bottom-left-radius: 4px; }
+    .msg.ai strong { color: #ffffff; }
+    .msg.user { align-self: flex-end; background: linear-gradient(135deg, var(--accent-blue), #1d4ed8); color: #fff; border-bottom-right-radius: 4px; }
+    .chat-input-bar { padding: 10px; border-top: 1px solid var(--border-subtle); display: flex; gap: 8px; background: rgba(6, 11, 25, 0.65); }
 
     .input, .textarea, .select {
-      width: 100%;
-      background: rgba(6, 11, 25, 0.8);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 11px 14px;
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 0.9rem;
-      outline: none;
+      width: 100%; background: rgba(6, 11, 25, 0.8); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 11px 14px; color: var(--text-primary); font-family: inherit; font-size: 0.9rem; outline: none;
     }
-
-    .input:focus, .textarea:focus, .select:focus {
-      border-color: var(--accent-cyan);
-    }
-
-    .textarea {
-      min-height: 110px;
-      resize: vertical;
-    }
+    .input:focus, .textarea:focus, .select:focus { border-color: var(--accent-cyan); }
+    .textarea { min-height: 110px; resize: vertical; }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--accent-blue), #0284c7);
-      border: none;
-      border-radius: var(--radius-md);
-      padding: 11px 18px;
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
+      background: linear-gradient(135deg, var(--accent-blue), #0284c7); border: none;
+      border-radius: var(--radius-md); padding: 11px 18px; color: #fff; font-weight: 700; font-size: 0.9rem;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-danger { background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.35); color: #fca5a5; padding: 6px 10px; border-radius: 8px; font-size: 0.76rem; cursor: pointer; }
 
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      color: #fca5a5;
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 0.76rem;
-      cursor: pointer;
-    }
+    .note-form { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+    .note-card { display: flex; flex-direction: column; gap: 8px; }
+    .note-body { font-size: 0.87rem; color: var(--text-secondary); white-space: pre-wrap; }
 
-    .note-form {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
-    .note-card {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .note-body {
-      font-size: 0.87rem;
-      color: var(--text-secondary);
-      white-space: pre-wrap;
-    }
-
-    .search-box {
-      position: relative;
-      margin-bottom: 14px;
-    }
-
-    .search-box svg {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-      pointer-events: none;
-    }
-
-    .search-box .input {
-      padding-left: 42px;
-    }
+    .search-box { position: relative; margin-bottom: 14px; }
+    .search-box svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
+    .search-box .input { padding-left: 42px; }
 
     .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 960px;
-      height: var(--nav-height);
-      background: rgba(6, 11, 25, 0.94);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-top: 1px solid var(--border-subtle);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      z-index: 50;
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 960px; height: var(--nav-height);
+      background: rgba(6, 11, 25, 0.94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border-subtle); display: grid; grid-template-columns: repeat(5, 1fr); z-index: 50;
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
 
-    .nav-item {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      font-size: 0.68rem;
-      font-weight: 600;
-      cursor: pointer;
-      position: relative;
-    }
+    .nav-item { background: none; border: none; color: var(--text-muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 0.68rem; font-weight: 600; cursor: pointer; position: relative; }
+    .nav-item.active { color: var(--accent-cyan); }
+    .nav-item.active::before { content: ""; position: absolute; top: 0; width: 34px; height: 3px; border-radius: 0 0 4px 4px; background: var(--accent-cyan); box-shadow: 0 0 10px var(--accent-cyan); }
 
-    .nav-item.active {
-      color: var(--accent-cyan);
-    }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.8); backdrop-filter: blur(6px); z-index: 80; display: none; align-items: flex-end; justify-content: center; }
+    @media (min-width: 640px) { .modal-overlay { align-items: center; padding: 20px; } }
+    .modal-overlay.open { display: flex; }
 
-    .nav-item.active::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      width: 34px;
-      height: 3px;
-      border-radius: 0 0 4px 4px;
-      background: var(--accent-cyan);
-      box-shadow: 0 0 10px var(--accent-cyan);
-    }
-
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.8);
-      backdrop-filter: blur(6px);
-      z-index: 80;
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-    }
-
-    @media (min-width: 640px) {
-      .modal-overlay {
-        align-items: center;
-        padding: 20px;
-      }
-    }
-
-    .modal-overlay.open {
-      display: flex;
-    }
-
-    .modal-sheet {
-      width: 100%;
-      max-width: 640px;
-      max-height: 88vh;
-      overflow-y: auto;
-      background: var(--bg-primary);
-      border: 1px solid var(--border-bright);
-      border-radius: 22px 22px 0 0;
-      padding: 22px 18px 28px;
-    }
-
-    @media (min-width: 640px) {
-      .modal-sheet {
-        border-radius: 20px;
-        padding: 26px;
-      }
-    }
-
-    .modal-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    .modal-body-text {
-      color: var(--text-secondary);
-      font-size: 0.94rem;
-      line-height: 1.7;
-      margin: 14px 0 18px;
-    }
-
-    .takeaways-box {
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      margin-bottom: 18px;
-    }
-
-    .takeaways-box h4 {
-      font-size: 0.85rem;
-      color: var(--accent-cyan);
-      margin-bottom: 8px;
-    }
-
-    .takeaways-box ul {
-      padding-left: 18px;
-      font-size: 0.84rem;
-      color: var(--text-primary);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .modal-sheet { width: 100%; max-width: 640px; max-height: 88vh; overflow-y: auto; background: var(--bg-primary); border: 1px solid var(--border-bright); border-radius: 22px 22px 0 0; padding: 22px 18px 28px; }
+    @media (min-width: 640px) { .modal-sheet { border-radius: 20px; padding: 26px; } }
+    .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-body-text { color: var(--text-secondary); font-size: 0.94rem; line-height: 1.7; margin: 14px 0 18px; }
+    .takeaways-box { background: rgba(56, 189, 248, 0.08); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 14px; margin-bottom: 18px; }
+    .takeaways-box h4 { font-size: 0.85rem; color: var(--accent-cyan); margin-bottom: 8px; }
+    .takeaways-box ul { padding-left: 18px; font-size: 0.84rem; color: var(--text-primary); display: flex; flex-direction: column; gap: 6px; }
 
     .toast {
-      position: fixed;
-      bottom: calc(var(--nav-height) + 14px);
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #0f172a;
-      border: 1px solid var(--accent-cyan);
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.25s ease;
-      z-index: 100;
+      position: fixed; bottom: calc(var(--nav-height) + 14px); left: 50%; transform: translateX(-50%) translateY(20px);
+      background: #0f172a; border: 1px solid var(--accent-cyan); color: #fff; padding: 10px 18px;
+      border-radius: 999px; font-size: 0.82rem; font-weight: 600; opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 100;
     }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 36px 18px;
-      background: var(--bg-card);
-      border: 1px dashed var(--border-subtle);
-      border-radius: var(--radius-lg);
-      color: var(--text-secondary);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .empty-state { text-align: center; padding: 36px 18px; background: var(--bg-card); border: 1px dashed var(--border-subtle); border-radius: var(--radius-lg); color: var(--text-secondary); }
   </style>
 </head>
 <body>
@@ -831,13 +277,13 @@
       </div>
 
       <div class="top-actions">
-        <button class="icon-btn" onclick="switchView('search')" title="Search Knowledge & Notes" aria-label="Search">
+        <button class="icon-btn" onclick="switchView('search')" title="Search" aria-label="Search">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
         </button>
-        <button class="icon-btn" onclick="switchView('bookmarks')" title="Saved Bookmarks" aria-label="Bookmarks">
+        <button class="icon-btn" onclick="switchView('bookmarks')" title="Bookmarks" aria-label="Bookmarks">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
           </svg>
@@ -850,21 +296,21 @@
       <!-- 1. HOME -->
       <section id="view-home" class="view-section active">
         <div class="hero-card">
-          <div class="hero-badge">Personal Knowledge OS</div>
+          <div class="hero-badge">Unlimited Knowledge OS</div>
           <h2>Welcome back to NEXUS</h2>
-          <p>Explore deep ideas across Politics, Psychology, Science, Islamic Knowledge, and Philosophy—with live AI and offline notes.</p>
+          <p>Fresh daily AI insights, curated domains, live assistant, and offline personal notes—growing with you every day.</p>
           <div class="stats-row">
             <div class="stat-box">
               <div class="stat-val" id="stat-challenges">0/3</div>
               <div class="stat-lbl">Daily Goals</div>
             </div>
             <div class="stat-box">
-              <div class="stat-val" id="stat-notes">0</div>
-              <div class="stat-lbl">Saved Notes</div>
+              <div class="stat-val" id="stat-insights">15</div>
+              <div class="stat-lbl">Insights</div>
             </div>
             <div class="stat-box">
-              <div class="stat-val" id="stat-bookmarks">0</div>
-              <div class="stat-lbl">Bookmarks</div>
+              <div class="stat-val" id="stat-notes">0</div>
+              <div class="stat-lbl">Notes</div>
             </div>
           </div>
         </div>
@@ -882,8 +328,8 @@
         <div class="pill-strip" id="home-domain-pills"></div>
 
         <div class="section-header">
-          <h3 class="section-title">Today's Spotlight Insights</h3>
-          <button class="link-btn" onclick="switchView('explore')">Explore</button>
+          <h3 class="section-title">Daily & Featured Insights</h3>
+          <button class="btn-sm" id="home-gen-btn" onclick="generateRandomInsight()">+ New Insight</button>
         </div>
         <div class="card-grid two-col" id="home-featured-articles"></div>
       </section>
@@ -893,9 +339,13 @@
         <div class="section-header">
           <h2 class="section-title">Knowledge Domains</h2>
         </div>
-        <p class="section-sub">Select a domain to filter curated frameworks, or tap "Ask AI" inside any insight to explore deeper.</p>
+        <p class="section-sub">Tap a domain to filter, or generate unlimited new AI insights anytime.</p>
 
         <div class="category-grid" id="explore-category-grid"></div>
+
+        <button class="btn-primary" style="width:100%; margin-bottom:18px;" id="explore-gen-btn" onclick="generateSelectedInsight()">
+          Generate New Insight with AI
+        </button>
 
         <div class="section-header">
           <h3 class="section-title" id="explore-list-title">All Domains</h3>
@@ -996,7 +446,6 @@
 
     </main>
 
-    <!-- Bottom Navigation -->
     <nav class="bottom-nav" aria-label="Primary Navigation">
       <button class="nav-item active" data-view="home" onclick="switchView('home')">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1044,7 +493,7 @@
     </nav>
   </div>
 
-  <!-- Article Reader Modal -->
+  <!-- Article Modal -->
   <div class="modal-overlay" id="article-modal" onclick="closeModalOnBackdrop(event)">
     <div class="modal-sheet">
       <div class="modal-top">
@@ -1086,204 +535,69 @@
 
     const ARTICLES = [
       {
-        id: "pol-1",
-        category: "Politics",
-        title: "Hard Power vs. Soft Power in Modern Geopolitics",
-        readTime: "4 min read",
-        summary: "Coined by political scientist Joseph Nye, soft power is the ability to shape preferences through culture, values, and diplomacy rather than military or economic coercion.",
-        content: "In international relations, nations rarely rely solely on military force ('hard power') or economic sanctions. Sustainable influence often flows from 'soft power'—the attractiveness of a nation's culture, political ideals, educational institutions, and foreign policy legitimacy. When combined strategically with hard power capabilities, states achieve what Nye calls 'smart power.'",
-        takeaways: [
-          "Hard power relies on coercion and inducements; soft power relies on attraction.",
-          "Cultural exports, science diplomacy, and reliable institutions build long-term trust.",
-          "Legitimacy lowers the cost of international cooperation."
-        ]
+        id: "pol-1", category: "Politics", title: "Hard Power vs. Soft Power in Modern Geopolitics", readTime: "4 min read",
+        summary: "Soft power is the ability to shape preferences through culture, values, and diplomacy rather than coercion.",
+        content: "In international relations, sustainable influence often flows from 'soft power'—the attractiveness of a nation's culture, ideals, educational institutions, and diplomacy. Combined with hard power capabilities, states achieve what Joseph Nye calls 'smart power.'",
+        takeaways: ["Hard power uses coercion; soft power uses attraction.", "Science and culture diplomacy build long-term trust.", "Legitimacy lowers the cost of global cooperation."]
       },
       {
-        id: "pol-2",
-        category: "Politics",
-        title: "Why Institutional Checks & Balances Matter",
-        readTime: "5 min read",
-        summary: "Strong governance depends on separating executive, legislative, and judicial authority so no single branch concentrates unchecked power.",
-        content: "Political thinkers from Montesquieu to modern constitutional scholars emphasize that human ambition must be counteracted by institutional design. Independent courts, transparent audits, and free civic debate act as error-correction mechanisms that prevent policy blind spots and protect citizen rights over generations.",
-        takeaways: [
-          "Separation of powers prevents monopoly over decision-making.",
-          "Independent institutions provide stability across leadership transitions.",
-          "Civic literacy is essential for maintaining accountability."
-        ]
+        id: "pol-2", category: "Politics", title: "Why Institutional Checks & Balances Matter", readTime: "5 min read",
+        summary: "Strong governance separates executive, legislative, and judicial authority so no branch concentrates unchecked power.",
+        content: "Independent courts, transparent audits, and free civic debate act as error-correction mechanisms that prevent policy blind spots and protect citizen rights across generations.",
+        takeaways: ["Separation of powers prevents monopoly over decisions.", "Independent institutions give stability across transitions.", "Civic literacy keeps systems accountable."]
       },
       {
-        id: "pol-3",
-        category: "Politics",
-        title: "The Overton Window: How Public Ideas Become Policy",
-        readTime: "4 min read",
-        summary: "The Overton Window describes the range of political ideas the public considers acceptable at a given moment in history.",
-        content: "Policies rarely shift overnight just because politicians change. Instead, writers, researchers, and civic movements shift what society views as 'thinkable' versus 'sensible.' Understanding the Overton Window helps citizens spot how media framing slowly moves ideas from radical to mainstream.",
-        takeaways: [
-          "Public discourse defines what leaders dare to propose.",
-          "Media framing and grassroots debate shift the window over time.",
-          "Knowing the spectrum protects you from knee-jerk polarization."
-        ]
+        id: "psy-1", category: "Psychology", title: "System 1 and System 2 Thinking", readTime: "4 min read",
+        summary: "Daniel Kahneman mapped cognition into fast, intuitive judgments (System 1) and slow, deliberate reasoning (System 2).",
+        content: "System 1 operates automatically—useful for quick reactions, yet prone to biases like confirmation bias. Pausing to analyze activates System 2 before major decisions.",
+        takeaways: ["Fast intuition saves energy but distorts risk.", "Confirmation bias seeks agreeing evidence.", "Writing notes triggers clearer System 2 thought."]
       },
       {
-        id: "psy-1",
-        category: "Psychology",
-        title: "System 1 and System 2 Thinking",
-        readTime: "4 min read",
-        summary: "Daniel Kahneman mapped human cognition into fast, intuitive judgments (System 1) and slow, deliberate reasoning (System 2).",
-        content: "System 1 operates automatically with little effort—useful for recognizing faces or reacting to danger, but prone to biases like anchoring and confirmation bias. System 2 allocates attention to effortful analysis. Training yourself to pause activates System 2 before major decisions.",
-        takeaways: [
-          "Fast intuition saves energy but can distort probability and risk.",
-          "Confirmation bias seeks evidence matching pre-existing beliefs.",
-          "Writing notes forces slower, clearer System 2 analysis."
-        ]
+        id: "psy-2", category: "Psychology", title: "Neuroplasticity and the Habit Loop", readTime: "4 min read",
+        summary: "Repeated actions strengthen neural pathways. Redesigning cues and rewards shapes lasting daily habits.",
+        content: "The adult brain remains adaptable through neuroplasticity. Changing environmental cues and pairing study with small rewards creates lasting transformation.",
+        takeaways: ["Neurons that fire together wire together.", "Make good study cues obvious and effortless.", "Consistency beats short bursts of intensity."]
       },
       {
-        id: "psy-2",
-        category: "Psychology",
-        title: "Neuroplasticity and the Habit Loop",
-        readTime: "4 min read",
-        summary: "Every repeated behavior strengthens neural pathways. Understanding cue, craving, response, and reward lets you redesign habits.",
-        content: "The adult brain remains adaptable through neuroplasticity. Habits form because the brain automates repeated sequences to conserve energy. Changing your environment's cues and pairing study with small rewards builds lasting transformation.",
-        takeaways: [
-          "Neurons that fire together wire together over repeated practice.",
-          "Adjust environmental cues to make good habits effortless.",
-          "Consistency beats intensity when forming study routines."
-        ]
+        id: "sci-1", category: "Science", title: "CRISPR-Cas9 and Programmable Biology", readTime: "5 min read",
+        summary: "Inspired by bacterial immune defense, CRISPR allows scientists to edit DNA sequences with high precision.",
+        content: "CRISPR-Cas9 acts like molecular scissors guided by RNA to an exact DNA target, enabling targeted genetic therapies and agricultural resilience.",
+        takeaways: ["Guide RNA directs Cas9 to exact DNA targets.", "Enables precise repair over random mutation.", "Raises key questions on bioethics and access."]
       },
       {
-        id: "psy-3",
-        category: "Psychology",
-        title: "Cognitive Reframing & Emotional Regulation",
-        readTime: "4 min read",
-        summary: "Events do not trigger stress on their own—our interpretation of those events shapes our emotional response.",
-        content: "Rooted in cognitive behavioral psychology, reframing teaches you to catch automatic catastrophic thoughts ('I failed once, so I am incapable') and test them against evidence ('I hit a bug, which is normal when learning'). Over time, this lowers anxiety and boosts resilience.",
-        takeaways: [
-          "Separate objective facts from the story your mind tells about them.",
-          "Labeling an emotion ('I feel frustrated') reduces its intensity.",
-          "Ask: 'What would I advise a close friend in this exact situation?'"
-        ]
+        id: "sci-2", category: "Science", title: "The Cosmic Microwave Background", readTime: "4 min read",
+        summary: "A faint thermal afterglow fills the sky, showing a baby picture of the universe 380,000 years after the Big Bang.",
+        content: "Once the early universe cooled enough for neutral atoms to form, light traveled freely across space, stretched into microwaves that confirm the Big Bang.",
+        takeaways: ["Discovered in 1965 by Penzias and Wilson.", "Uniform ~2.725 K glow with tiny ripples.", "Maps the early seeds of modern galaxies."]
       },
       {
-        id: "sci-1",
-        category: "Science",
-        title: "CRISPR-Cas9 and Programmable Biology",
-        readTime: "5 min read",
-        summary: "Inspired by a bacterial immune defense, CRISPR allows scientists to edit DNA sequences with unprecedented precision.",
-        content: "Originally discovered as a mechanism bacteria use to remember and slice invading viral DNA, CRISPR-Cas9 acts like molecular scissors guided by an RNA sequence. It has revolutionized genetics research, enabling targeted therapies for inherited disorders.",
-        takeaways: [
-          "Guide RNA directs the Cas9 enzyme to an exact DNA sequence.",
-          "Enables targeted gene repair rather than random mutation.",
-          "Raises vital bioethical questions around safety and access."
-        ]
+        id: "isl-1", category: "Islamic Knowledge", title: "Maqasid al-Shariah: Higher Objectives of Ethics", readTime: "5 min read",
+        summary: "Classical scholars articulated five core protections—faith, life, intellect, lineage, and property.",
+        content: "Maqasid al-Shariah focuses on human welfare (maslahah) and justice, placing intellect ('aql), life, and dignity at the center of ethical reasoning.",
+        takeaways: ["Focuses on purpose, wisdom, and preventing harm.", "Safeguarding intellect encourages lifelong learning.", "Balances individual rights with social good."]
       },
       {
-        id: "sci-2",
-        category: "Science",
-        title: "The Cosmic Microwave Background",
-        readTime: "4 min read",
-        summary: "A faint thermal afterglow fills the entire sky, offering a baby picture of the universe 380,000 years after the Big Bang.",
-        content: "Before the universe cooled enough for electrons and protons to form neutral atoms, light was trapped in plasma fog. Once atoms formed, photons traveled freely across space, stretched into microwaves that confirm the Big Bang model.",
-        takeaways: [
-          "Discovered accidentally in 1965 by Penzias and Wilson.",
-          "Uniform temperature (~2.725 K) with tiny density ripples.",
-          "Maps the early seeds that grew into galaxies."
-        ]
+        id: "isl-2", category: "Islamic Knowledge", title: "Ihsan and the House of Wisdom Legacy", readTime: "4 min read",
+        summary: "Excellence (Ihsan) and seeking truth fueled centuries of science and scholarship in Baghdad and Cordoba.",
+        content: "Scholars like Ibn al-Haytham pioneered experimental scientific methods in optics, harmonizing spiritual mindfulness with rigorous empirical inquiry.",
+        takeaways: ["Ibn al-Haytham tested hypotheses experimentally.", "Open scholarship expanded global knowledge.", "Seeking beneficial knowledge is a noble duty."]
       },
       {
-        id: "sci-3",
-        category: "Science",
-        title: "The Scientific Method & Falsifiability",
-        readTime: "4 min read",
-        summary: "Philosopher of science Karl Popper argued that a theory is truly scientific only if you can design a test that could prove it wrong.",
-        content: "Good science does not try to prove itself right at all costs—it looks for experiments capable of disproving a hypothesis. When a theory survives tough attempts to falsify it, our confidence in it grows rationally.",
-        takeaways: [
-          "A claim that explains every possible outcome explains nothing.",
-          "Testable predictions separate science from guesswork.",
-          "Changing your mind after new evidence is a strength."
-        ]
+        id: "phi-1", category: "Philosophy", title: "Epistemology: How Do We Know What We Know?", readTime: "5 min read",
+        summary: "Epistemology examines the nature, sources, and limits of human knowledge.",
+        content: "Rationalists emphasize deductive logic while empiricists emphasize sensory evidence. Intellectual humility means adjusting beliefs when stronger evidence appears.",
+        takeaways: ["Distinguish belief, truth, and justification.", "Intellectual humility strengthens clarity.", "Ask: 'What evidence would change my mind?'"]
       },
       {
-        id: "isl-1",
-        category: "Islamic Knowledge",
-        title: "Maqasid al-Shariah: Higher Objectives of Ethics",
-        readTime: "5 min read",
-        summary: "Scholars like Al-Ghazali and Al-Shatibi articulated five core protections—faith, life, intellect, lineage, and property.",
-        content: "Studying Maqasid al-Shariah shifts focus from isolated rules to overarching human welfare (maslahah) and justice. Placing intellect ('aql), life, and dignity at the center gives a principled framework for modern challenges.",
-        takeaways: [
-          "Focuses on purpose, wisdom, and preventing harm.",
-          "Preserving intellect encourages education and clarity.",
-          "Balances individual rights with communal wellbeing."
-        ]
-      },
-      {
-        id: "isl-2",
-        category: "Islamic Knowledge",
-        title: "Ihsan and the House of Wisdom Legacy",
-        readTime: "4 min read",
-        summary: "Excellence (Ihsan) combined with seeking truth fueled centuries of science and scholarship in Baghdad and Cordoba.",
-        content: "During the Islamic Golden Age, scholars viewed observation of nature as reflection upon creation. Figures like Ibn al-Haytham pioneered experimental optics, while Al-Khwarizmi laid foundations for algebra.",
-        takeaways: [
-          "Ibn al-Haytham emphasized testing hypotheses through experiments.",
-          "Open scholarship preserved and expanded global knowledge.",
-          "Seeking beneficial knowledge is a lifelong ethical duty."
-        ]
-      },
-      {
-        id: "isl-3",
-        category: "Islamic Knowledge",
-        title: "Sabr & Shukr: Inner Resilience in Daily Life",
-        readTime: "4 min read",
-        summary: "Patience (Sabr) and gratitude (Shukr) work together as an anchor—steadiness during hardship and awareness during ease.",
-        content: "In classical Islamic ethics, Sabr does not mean passive helplessness; it means composed perseverance while taking wise action. Paired with Shukr (recognizing blessings and using them responsibly), it builds emotional equilibrium.",
-        takeaways: [
-          "Sabr is active steadiness, not giving up.",
-          "Shukr turns daily blessings into humility and generosity.",
-          "Both cultivate peace regardless of external noise."
-        ]
-      },
-      {
-        id: "phi-1",
-        category: "Philosophy",
-        title: "Epistemology: How Do We Know What We Know?",
-        readTime: "5 min read",
-        summary: "Epistemology examines the nature, sources, and limits of human knowledge—bridging reason and observation.",
-        content: "What separates genuine knowledge from mere opinion? Rationalists emphasize logic while empiricists emphasize sensory evidence. Intellectual humility means holding beliefs proportionally to evidence.",
-        takeaways: [
-          "Distinguish between belief, truth, and justification.",
-          "Intellectual humility strengthens clarity.",
-          "Always ask: 'What evidence would change my mind?'"
-        ]
-      },
-      {
-        id: "phi-2",
-        category: "Philosophy",
-        title: "Virtue Ethics & Practical Wisdom (Phronesis)",
-        readTime: "4 min read",
-        summary: "Aristotle argued that flourishing (eudaimonia) comes from cultivating character and balanced judgment.",
-        content: "Rather than asking only 'What rule should I follow?', virtue ethics asks 'What kind of person am I becoming?' Courage sits between cowardice and recklessness; practical wisdom discerns the right action in real complexity.",
-        takeaways: [
-          "Character is shaped daily through deliberate choices.",
-          "Virtues represent a thoughtful balance between extremes.",
-          "Reflection turns raw experience into practical wisdom."
-        ]
-      },
-      {
-        id: "phi-3",
-        category: "Philosophy",
-        title: "Stoic Dichotomy of Control",
-        readTime: "4 min read",
+        id: "phi-2", category: "Philosophy", title: "Stoic Dichotomy of Control", readTime: "4 min read",
         summary: "Epictetus taught that peace begins by separating what is up to us from what is outside our control.",
-        content: "Your effort, honesty, values, and response are within your control. Other people's reactions, traffic, and past events are not. Directing energy strictly toward what you can influence eliminates wasted anxiety.",
-        takeaways: [
-          "Focus 100% on your choices, effort, and character.",
-          "Accept external outcomes calmly, then adapt wisely.",
-          "Freedom grows when ego stops fighting uncontrollable things."
-        ]
+        content: "Your effort, honesty, and response belong to you; external outcomes and others' opinions do not. Directing energy toward your own choices eliminates wasted anxiety.",
+        takeaways: ["Focus 100% on your choices and character.", "Accept external outcomes calmly, then adapt.", "Freedom grows when ego stops fighting the uncontrollable."]
       }
     ];
 
     const DAILY_CHALLENGES = [
-      { id: "ch-1", title: "Explore 1 insight outside your usual topic", detail: "Read Philosophy, Science, or Islamic Knowledge today" },
+      { id: "ch-1", title: "Read or generate 1 new insight today", detail: "Explore a fresh topic in Home or Explore" },
       { id: "ch-2", title: "Capture 1 personal reflection in Notes", detail: "Summarize an idea in your own words" },
       { id: "ch-3", title: "Ask NEXUS AI one deep question", detail: "Test your understanding in the AI tab" }
     ];
@@ -1291,14 +605,19 @@
     const STORAGE_KEYS = {
       NOTES: "nexus_ai_notes_v1",
       BOOKMARKS: "nexus_ai_bookmarks_v1",
-      CHALLENGES: "nexus_ai_challenges_v1"
+      CHALLENGES: "nexus_ai_challenges_v1",
+      CUSTOM_ARTICLES: "nexus_ai_custom_articles_v1",
+      DAILY_DATE: "nexus_ai_daily_date_v1"
     };
+
+    let isGenerating = false;
 
     let state = {
       currentView: "home",
       exploreFilter: "All",
       bookmarkFilter: "All",
       searchFilter: "All",
+      customArticles: loadJSON(STORAGE_KEYS.CUSTOM_ARTICLES, []),
       notes: loadJSON(STORAGE_KEYS.NOTES, [
         {
           id: "seed-note-1",
@@ -1311,6 +630,10 @@
       bookmarks: loadJSON(STORAGE_KEYS.BOOKMARKS, ["phi-1"]),
       challengesDone: loadTodayChallenges()
     };
+
+    function getAllArticles() {
+      return [...state.customArticles, ...ARTICLES];
+    }
 
     function loadJSON(key, fallback) {
       try {
@@ -1357,7 +680,7 @@
       toast.textContent = msg;
       toast.classList.add("show");
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
     }
 
     function switchView(viewName) {
@@ -1380,7 +703,10 @@
         <article class="card article-card">
           <div>
             <div class="article-meta">
-              <span class="tag">${escapeHTML(article.category)}</span>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <span class="tag">${escapeHTML(article.category)}</span>
+                ${article.isAI ? `<span class="tag tag-ai">AI Daily</span>` : ""}
+              </div>
               <span class="read-time">${escapeHTML(article.readTime)}</span>
             </div>
             <h3 style="margin:10px 0 6px;" onclick="openArticleModal('${article.id}')">${escapeHTML(article.title)}</h3>
@@ -1406,11 +732,98 @@
       renderSearchResults();
     }
 
+    /* UNLIMITED AI INSIGHT GENERATOR */
+    async function generateInsight(category, silent = false) {
+      if (isGenerating) return;
+      isGenerating = true;
+
+      const homeBtn = document.getElementById("home-gen-btn");
+      const expBtn = document.getElementById("explore-gen-btn");
+      if (!silent) {
+        if (homeBtn) { homeBtn.disabled = true; homeBtn.textContent = "Generating..."; }
+        if (expBtn) { expBtn.disabled = true; expBtn.textContent = `Generating ${category} Insight...`; }
+      }
+
+      try {
+        const existingTitles = getAllArticles().map(a => a.title);
+        const res = await fetch(AI_WORKER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            mode: "insight",
+            category: category,
+            existingTitles: existingTitles
+          })
+        });
+
+        const data = await res.json();
+        if (!res.ok || !data.insight) {
+          throw new Error(data.error || "Could not generate insight");
+        }
+
+        const newArticle = {
+          id: "ai-" + Date.now(),
+          category: category,
+          title: String(data.insight.title),
+          readTime: String(data.insight.readTime || "4 min read"),
+          summary: String(data.insight.summary),
+          content: String(data.insight.content),
+          takeaways: Array.isArray(data.insight.takeaways) ? data.insight.takeaways.map(String) : [],
+          isAI: true
+        };
+
+        state.customArticles.unshift(newArticle);
+        saveJSON(STORAGE_KEYS.CUSTOM_ARTICLES, state.customArticles);
+        localStorage.setItem(STORAGE_KEYS.DAILY_DATE, new Date().toDateString());
+        refreshAllViews();
+
+        if (silent) {
+          showToast(`New Daily ${category} Insight ready!`);
+        } else {
+          showToast(`Created new ${category} insight!`);
+          openArticleModal(newArticle.id);
+        }
+      } catch (err) {
+        if (!silent) showToast("Error: " + err.message);
+      } finally {
+        isGenerating = false;
+        if (homeBtn) { homeBtn.disabled = false; homeBtn.textContent = "+ New Insight"; }
+        if (expBtn) {
+          expBtn.disabled = false;
+          expBtn.textContent = state.exploreFilter === "All"
+            ? "Generate New Insight with AI"
+            : `Generate New ${state.exploreFilter} Insight`;
+        }
+      }
+    }
+
+    function generateRandomInsight() {
+      const cat = CATEGORIES[Math.floor(Math.random() * CATEGORIES.length)].name;
+      generateInsight(cat, false);
+    }
+
+    function generateSelectedInsight() {
+      const cat = state.exploreFilter === "All"
+        ? CATEGORIES[Math.floor(Math.random() * CATEGORIES.length)].name
+        : state.exploreFilter;
+      generateInsight(cat, false);
+    }
+
+    function checkDailyInsight() {
+      const today = new Date().toDateString();
+      const lastDate = localStorage.getItem(STORAGE_KEYS.DAILY_DATE);
+      if (lastDate !== today && navigator.onLine) {
+        const dayIdx = Math.floor(Date.now() / 86400000) % CATEGORIES.length;
+        generateInsight(CATEGORIES[dayIdx].name, true);
+      }
+    }
+
     /* 1. HOME */
     function renderHome() {
+      const all = getAllArticles();
       document.getElementById("stat-challenges").textContent = `${state.challengesDone.length}/${DAILY_CHALLENGES.length}`;
+      document.getElementById("stat-insights").textContent = all.length;
       document.getElementById("stat-notes").textContent = state.notes.length;
-      document.getElementById("stat-bookmarks").textContent = state.bookmarks.length;
       document.getElementById("challenge-date").textContent = new Date().toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
 
       document.getElementById("challenges-list").innerHTML = DAILY_CHALLENGES.map(ch => {
@@ -1432,8 +845,13 @@
         <button class="pill" onclick="jumpToCategory('${cat.name}')">${escapeHTML(cat.name)}</button>
       `).join("");
 
+      const featured = [];
+      if (state.customArticles.length > 0) featured.push(state.customArticles[0]);
       const dayIndex = Math.floor(Date.now() / 86400000);
-      const featured = [0, 1, 2, 3].map(offset => ARTICLES[(dayIndex + offset * 3) % ARTICLES.length]);
+      for (let i = 0; featured.length < 4 && i < all.length; i++) {
+        const candidate = all[(dayIndex + i * 2) % all.length];
+        if (!featured.some(a => a.id === candidate.id)) featured.push(candidate);
+      }
       document.getElementById("home-featured-articles").innerHTML = featured.map(createArticleCardHTML).join("");
     }
 
@@ -1455,8 +873,9 @@
 
     /* 2. EXPLORE */
     function renderExplore() {
+      const all = getAllArticles();
       document.getElementById("explore-category-grid").innerHTML = CATEGORIES.map(cat => {
-        const count = ARTICLES.filter(a => a.category === cat.name).length;
+        const count = all.filter(a => a.category === cat.name).length;
         const selected = state.exploreFilter === cat.name;
         return `
           <div class="cat-tile ${selected ? "selected" : ""}" onclick="filterExplore('${cat.name}')">
@@ -1472,9 +891,16 @@
         `;
       }).join("");
 
+      const expBtn = document.getElementById("explore-gen-btn");
+      if (expBtn && !isGenerating) {
+        expBtn.textContent = state.exploreFilter === "All"
+          ? "Generate New Insight with AI"
+          : `Generate New ${state.exploreFilter} Insight`;
+      }
+
       const filtered = state.exploreFilter === "All"
-        ? ARTICLES
-        : ARTICLES.filter(a => a.category === state.exploreFilter);
+        ? all
+        : all.filter(a => a.category === state.exploreFilter);
 
       document.getElementById("explore-list-title").textContent =
         state.exploreFilter === "All" ? `All Domains (${filtered.length})` : `${state.exploreFilter} (${filtered.length})`;
@@ -1501,7 +927,6 @@
 
       appendChatMsg(text, "user");
       input.value = "";
-
       const loadingBubble = appendChatMsg("Thinking...", "ai");
 
       try {
@@ -1525,11 +950,8 @@
       const box = document.getElementById("chat-messages");
       const div = document.createElement("div");
       div.className = "msg " + role;
-      if (role === "ai") {
-        div.innerHTML = formatAIText(text);
-      } else {
-        div.textContent = text;
-      }
+      if (role === "ai") div.innerHTML = formatAIText(text);
+      else div.textContent = text;
       box.appendChild(div);
       box.scrollTop = box.scrollHeight;
       return div;
@@ -1545,18 +967,11 @@
       if (!title || !body) return;
 
       const dateStr = new Date().toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
-
       if (editId) {
         state.notes = state.notes.map(n => n.id === editId ? { ...n, title, category, body, updatedAt: dateStr } : n);
         showToast("Note updated locally");
       } else {
-        state.notes.unshift({
-          id: "note-" + Date.now(),
-          title,
-          category,
-          body,
-          updatedAt: dateStr
-        });
+        state.notes.unshift({ id: "note-" + Date.now(), title, category, body, updatedAt: dateStr });
         showToast("Note saved locally");
       }
 
@@ -1592,8 +1007,7 @@
     }
 
     function exportNotes() {
-      const dataStr = JSON.stringify(state.notes, null, 2);
-      const blob = new Blob([dataStr], { type: "application/json" });
+      const blob = new Blob([JSON.stringify(state.notes, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -1608,12 +1022,10 @@
     function renderNotes() {
       document.getElementById("notes-count-label").textContent = `${state.notes.length} note${state.notes.length === 1 ? "" : "s"}`;
       const container = document.getElementById("notes-list");
-
       if (state.notes.length === 0) {
         container.innerHTML = `<div class="empty-state">No personal notes yet. Write your first insight above!</div>`;
         return;
       }
-
       container.innerHTML = state.notes.map(note => `
         <div class="card note-card">
           <div class="article-meta">
@@ -1649,7 +1061,7 @@
     }
 
     function renderBookmarks() {
-      const savedArticles = ARTICLES.filter(a => state.bookmarks.includes(a.id));
+      const savedArticles = getAllArticles().filter(a => state.bookmarks.includes(a.id));
       document.getElementById("bookmarks-count-label").textContent = `${savedArticles.length} saved`;
 
       const filters = ["All", ...CATEGORIES.map(c => c.name)];
@@ -1669,10 +1081,7 @@
       list.innerHTML = visible.map(createArticleCardHTML).join("");
     }
 
-    function setBookmarkFilter(f) {
-      state.bookmarkFilter = f;
-      renderBookmarks();
-    }
+    function setBookmarkFilter(f) { state.bookmarkFilter = f; renderBookmarks(); }
 
     /* 6. SEARCH */
     function renderSearchResults() {
@@ -1683,11 +1092,10 @@
 
       const query = (document.getElementById("global-search-input")?.value || "").trim().toLowerCase();
       const resultsEl = document.getElementById("search-results");
-
       let htmlParts = [];
 
       if (state.searchFilter !== "My Notes") {
-        const matchedArticles = ARTICLES.filter(a => {
+        const matchedArticles = getAllArticles().filter(a => {
           const catMatch = state.searchFilter === "All" || a.category === state.searchFilter;
           const textMatch = !query ||
             a.title.toLowerCase().includes(query) ||
@@ -1721,24 +1129,19 @@
         `));
       }
 
-      if (htmlParts.length === 0) {
-        resultsEl.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No matching knowledge articles or personal notes found.</div>`;
-      } else {
-        resultsEl.innerHTML = htmlParts.join("");
-      }
+      resultsEl.innerHTML = htmlParts.length === 0
+        ? `<div class="empty-state" style="grid-column:1/-1;">No matching knowledge articles or personal notes found.</div>`
+        : htmlParts.join("");
     }
 
-    function setSearchFilter(f) {
-      state.searchFilter = f;
-      renderSearchResults();
-    }
+    function setSearchFilter(f) { state.searchFilter = f; renderSearchResults(); }
 
-    /* ARTICLE MODAL */
+    /* MODAL */
     function openArticleModal(articleId) {
-      const article = ARTICLES.find(a => a.id === articleId);
+      const article = getAllArticles().find(a => a.id === articleId);
       if (!article) return;
 
-      document.getElementById("modal-category").textContent = article.category;
+      document.getElementById("modal-category").textContent = article.category + (article.isAI ? " • AI Daily" : "");
       document.getElementById("modal-title").textContent = article.title;
       document.getElementById("modal-readtime").textContent = article.readTime;
       document.getElementById("modal-content").textContent = article.content;
@@ -1760,22 +1163,18 @@
         switchView("notes");
         document.getElementById("note-title").value = "Notes on: " + article.title;
         document.getElementById("note-category").value = article.category;
-        document.getElementById("note-body").value = "Key insight:\n- " + article.takeaways[0] + "\n\nMy thoughts:\n";
+        document.getElementById("note-body").value = "Key insight:\n- " + (article.takeaways[0] || article.summary) + "\n\nMy thoughts:\n";
         document.getElementById("note-body").focus();
       };
 
       document.getElementById("article-modal").classList.add("open");
     }
 
-    function closeArticleModal() {
-      document.getElementById("article-modal").classList.remove("open");
-    }
-
-    function closeModalOnBackdrop(e) {
-      if (e.target.id === "article-modal") closeArticleModal();
-    }
+    function closeArticleModal() { document.getElementById("article-modal").classList.remove("open"); }
+    function closeModalOnBackdrop(e) { if (e.target.id === "article-modal") closeArticleModal(); }
 
     refreshAllViews();
+    checkDailyInsight();
 
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
