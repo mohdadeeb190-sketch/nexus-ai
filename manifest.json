@@ -1,0 +1,17 @@
+{
+  "name": "NEXUS AI",
+  "short_name": "NEXUS AI",
+  "description": "Learn. Think. Discover.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#050a18",
+  "theme_color": "#060b19",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
